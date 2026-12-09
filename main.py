@@ -53,6 +53,8 @@ def self_check(text: str) -> None:
         raise ValueError("entry must not contain links")
     if not (text.startswith('"') and text.endswith('"')):
         raise ValueError("entry must be quoted as speech")
+    if text.strip('"')[-1] not in "?!.":
+        raise ValueError("quoted line must end in terminal speech punctuation")
     words = _spoken_words(text)
     if len(words) != 4:
         raise ValueError(f"entry must be exactly four words, got {len(words)}")
